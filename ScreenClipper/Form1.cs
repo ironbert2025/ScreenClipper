@@ -3,10 +3,41 @@ namespace ScreenClipper;
 public partial class Form1 : Form
 {
     private const string SaveFolder = @"C:\Forum";
+    private static readonly string[] Symbols = { "SPY", "QQQ", "MES", "MNQ", "MCL", "MGC" };
 
     public Form1()
     {
         InitializeComponent();
+        CreateSymbolButtons();
+    }
+
+    private void CreateSymbolButtons()
+    {
+        const int startX = 30, startY = 30;
+        const int buttonWidth = 120, buttonHeight = 50;
+        const int gapX = 15, gapY = 10;
+
+        for (int i = 0; i < Symbols.Length; i++)
+        {
+            string symbol = Symbols[i];
+            int x = startX + i * (buttonWidth + gapX);
+
+            Controls.Add(MakeCaptureButton(symbol, "SZ", x, startY, buttonWidth, buttonHeight));
+            Controls.Add(MakeCaptureButton(symbol, "DZ", x, startY + buttonHeight + gapY, buttonWidth, buttonHeight));
+        }
+    }
+
+    private Button MakeCaptureButton(string symbol, string zoneType, int x, int y, int width, int height)
+    {
+        var button = new Button
+        {
+            Location = new Point(x, y),
+            Size = new Size(width, height),
+            Text = $"{symbol}_{zoneType}",
+            Font = new Font("Segoe UI", 11F, FontStyle.Bold)
+        };
+        button.Click += (_, _) => CaptureAndSave(symbol, zoneType);
+        return button;
     }
 
     private void CaptureAndSave(string symbol, string zoneType)
@@ -36,6 +67,4 @@ public partial class Form1 : Form
         return current; // fallback: same screen if only one monitor
     }
 
-    private void btnSpyDz_Click(object sender, EventArgs e) => CaptureAndSave("SPY", "DZ");
-    private void btnSpySz_Click(object sender, EventArgs e) => CaptureAndSave("SPY", "SZ");
 }

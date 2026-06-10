@@ -13,44 +13,24 @@ partial class Form1
 
     private void InitializeComponent()
     {
-        btnSpyDz = new Button();
-        btnSpySz = new Button();
         lblStatus = new Label();
 
         SuspendLayout();
 
-        // btnSpyDz
-        btnSpyDz.Location = new Point(30, 30);
-        btnSpyDz.Size = new Size(120, 50);
-        btnSpyDz.Text = "SPY_DZ";
-        btnSpyDz.Font = new Font("Segoe UI", 11F, FontStyle.Bold);
-        btnSpyDz.Click += btnSpyDz_Click;
-
-        // btnSpySz
-        btnSpySz.Location = new Point(170, 30);
-        btnSpySz.Size = new Size(120, 50);
-        btnSpySz.Text = "SPY_SZ";
-        btnSpySz.Font = new Font("Segoe UI", 11F, FontStyle.Bold);
-        btnSpySz.Click += btnSpySz_Click;
-
         // lblStatus
-        lblStatus.Location = new Point(30, 100);
-        lblStatus.Size = new Size(400, 25);
+        lblStatus.Location = new Point(30, 160);
+        lblStatus.Size = new Size(795, 25);
         lblStatus.Text = "Ready";
         lblStatus.Font = new Font("Segoe UI", 9F);
 
         // Form1
         AutoScaleMode = AutoScaleMode.Font;
-        ClientSize = new Size(460, 150);
+        ClientSize = new Size(855, 205);
         Text = "ScreenClipper";
-        Controls.Add(btnSpyDz);
-        Controls.Add(btnSpySz);
         Controls.Add(lblStatus);
 
         ResumeLayout(false);
     }
 
-    private Button btnSpyDz;
-    private Button btnSpySz;
     private Label lblStatus;
 }
