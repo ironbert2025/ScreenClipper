@@ -3,7 +3,7 @@ namespace ScreenClipper;
 public partial class Form1 : Form
 {
     private const string SaveFolder = @"C:\Forum";
-    private static readonly string[] Symbols = { "SPY", "QQQ", "MES", "MNQ", "MCL", "MGC" };
+    private static readonly string[] Symbols = { "SPY", "QQQ", "MES", "MNQ", "MCL", "MGC", "AAPL", "TSLA" };
 
     public Form1()
     {
@@ -25,6 +25,10 @@ public partial class Form1 : Form
             Controls.Add(MakeCaptureButton(symbol, "SZ", x, startY, buttonWidth, buttonHeight));
             Controls.Add(MakeCaptureButton(symbol, "DZ", x, startY + buttonHeight + gapY, buttonWidth, buttonHeight));
         }
+
+        int totalWidth = startX * 2 + Symbols.Length * buttonWidth + (Symbols.Length - 1) * gapX;
+        ClientSize = new Size(totalWidth, ClientSize.Height);
+        lblStatus.Width = totalWidth - startX * 2;
     }
 
     private Button MakeCaptureButton(string symbol, string zoneType, int x, int y, int width, int height)
@@ -49,7 +53,8 @@ public partial class Form1 : Form
         using var g = Graphics.FromImage(bitmap);
         g.CopyFromScreen(bounds.Location, Point.Empty, bounds.Size);
 
-        string fileName = $"{symbol}_{zoneType}_{DateTime.Now:yyyyMMdd}.png";
+        Directory.CreateDirectory(SaveFolder);
+        string fileName = $"{symbol}_{zoneType}_{DateTime.Now:yyyyMMdd_HHmmss}.png";
         string fullPath = Path.Combine(SaveFolder, fileName);
         bitmap.Save(fullPath, System.Drawing.Imaging.ImageFormat.Png);
 
